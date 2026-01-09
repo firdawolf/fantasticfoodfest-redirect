@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <script>
+        function autoRedirect() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // Your Links
+            var iosLink = "https://apps.apple.com/my/app/fantasticfoodfest/id6752515622";
+            var androidLink = "https://play.google.com/store/apps/details?id=my.app.fantasticfoodfest";
+            
+            // iOS Detection (iPhone, iPad, iPod)
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.replace(iosLink);
+            } 
+            // Android Detection
+            else if (/android/i.test(userAgent)) {
+                window.location.replace(androidLink);
+            }
+            // Desktop / Unknown Device Fallback
+            // (Defaults to Android Store because it looks better on desktop browsers)
+            else {
+                window.location.replace(androidLink);
+            }
+        }
+
+        // Execute immediately
+        autoRedirect();
+    </script>
+</head>
+<body>
+    <!-- Minimal text in case the internet is slow, otherwise users see nothing but white before the switch -->
+    <p style="font-family: sans-serif; text-align: center; margin-top: 20px;">Redirecting...</p>
+</body>
+</html>
